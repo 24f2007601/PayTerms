@@ -1,0 +1,64 @@
+# ===========================
+# PayTerms — .gitignore
+# ===========================
+
+# -------
+# Python Backend
+# -------
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/**/*.pyo
+backend/**/*.pyd
+backend/.env
+backend/data/synthetic_dataset.json
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# -------
+# Next.js Frontend
+# -------
+frontend/.next/
+frontend/out/
+frontend/node_modules/
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# -------
+# Editor & OS
+# -------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# -------
+# Agent / AI Workspace Config
+# -------
+.agents/
+../.agents/
+
+# -------
+# Secrets & Credentials (never commit)
+# -------
+.env
+.env.*
+!.env.example
+secrets/

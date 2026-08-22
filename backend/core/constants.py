@@ -1,0 +1,29 @@
+"""System constants and domain thresholds for PayTerms."""
+
+# API Constants
+API_V1_STR = "/api/v1"
+PROJECT_NAME = "PayTerms API"
+
+# Risk Threshold Constants
+HIGH_RISK_THRESHOLD = 70.0
+MEDIUM_RISK_THRESHOLD = 40.0
+CRITICAL_DAYS_LATE_THRESHOLD = 15
+
+# Invoice Statuses
+STATUS_OPEN = "OPEN"
+STATUS_PAID = "PAID"
+STATUS_OVERDUE = "OVERDUE"
+
+# Buyer Reliability Bands
+TIER_HIGH_RELIABILITY = "TIER_A"
+TIER_MEDIUM_RELIABILITY = "TIER_B"
+TIER_LOW_RELIABILITY = "TIER_C"
+
+# Default Term Days
+TERM_30_DAYS = 30
+TERM_60_DAYS = 60
+TERM_90_DAYS = 90
+
+# RazorpayX Capital Benchmarks
+CAPITAL_MIN_HEALTH_SCORE = 65.0
+CAPITAL_MAX_CREDIT_MULTIPLIER = 0.35
