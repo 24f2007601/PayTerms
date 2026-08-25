@@ -1,83 +1,127 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=Geist:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg-primary: #070D1E;
-  --bg-surface: #0E1A35;
-  --bg-card: #122143;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-active: rgba(51, 149, 255, 0.35);
-  --razor-blue: #3395FF;
-  --razor-navy: #0C2340;
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  --bg-primary: #F4F4F5;
+  --bg-surface: #FFFFFF;
+  --border-color: #09090B;
+  --text-primary: #09090B;
+  --text-muted: #52525B;
+  --accent-yellow: #FFE600;
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', 'Inter', sans-serif;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, .font-heading {
   font-family: 'Outfit', sans-serif;
 }
 
-.glass-panel {
-  background: rgba(14, 26, 53, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-subtle);
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
 }
 
-.glass-card {
-  background: rgba(18, 33, 67, 0.6);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+/* Brutalist Container & Card Standards */
+.brutal-card {
+  background: #FFFFFF;
+  border: 2px solid #09090B;
+  box-shadow: 4px 4px 0px 0px #09090B;
+  transition: all 0.15s ease-in-out;
 }
 
-.glass-card:hover {
-  border-color: var(--border-active);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px -5px rgba(51, 149, 255, 0.15);
+.brutal-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px #09090B;
 }
 
-.badge-high {
-  background: rgba(244, 63, 94, 0.12);
-  color: #FB7185;
-  border: 1px solid rgba(244, 63, 94, 0.25);
+.brutal-btn {
+  background: #FFFFFF;
+  border: 2px solid #09090B;
+  box-shadow: 3px 3px 0px 0px #09090B;
+  font-weight: 700;
+  transition: all 0.1s ease-in-out;
 }
 
-.badge-med {
-  background: rgba(245, 158, 11, 0.12);
-  color: #FBBF24;
-  border: 1px solid rgba(245, 158, 11, 0.25);
+.brutal-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px 0px #09090B;
 }
 
-.badge-low {
-  background: rgba(16, 185, 129, 0.12);
-  color: #34D399;
-  border: 1px solid rgba(16, 185, 129, 0.25);
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px #09090B;
 }
 
-/* Custom sleek scrollbar */
+.brutal-btn-yellow {
+  background: #FFE600;
+  color: #09090B;
+  border: 2px solid #09090B;
+  box-shadow: 3px 3px 0px 0px #09090B;
+  font-weight: 700;
+  transition: all 0.1s ease-in-out;
+}
+
+.brutal-btn-yellow:hover {
+  background: #FFF066;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px 0px #09090B;
+}
+
+/* Flaticon Box Container */
+.flaticon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: #FFFFFF;
+  border: 2px solid #09090B;
+  box-shadow: 2px 2px 0px 0px #09090B;
+  border-radius: 0px;
+}
+
+/* Risk Badges - Brutalist High Contrast */
+.badge-brutal-high {
+  background: #FFE4E6;
+  color: #9F1239;
+  border: 2px solid #09090B;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+}
+
+.badge-brutal-med {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 2px solid #09090B;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+}
+
+.badge-brutal-low {
+  background: #D1FAE5;
+  color: #065F46;
+  border: 2px solid #09090B;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+}
+
+/* Custom Sharp Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #070D1E;
+  background: #E4E4E7;
+  border-left: 2px solid #09090B;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1E2E4E;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #3395FF;
+  background: #09090B;
 }

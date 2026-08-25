@@ -64,7 +64,7 @@ export default function Home() {
       const res = await fetch("http://127.0.0.1:8000/api/v1/rescore", { method: "POST" });
       if (res.ok) {
         await fetchData();
-        showToast("ML scoring engine recalculated all invoices!");
+        showToast("ML SCORING ENGINE RECALCULATED ALL INVOICES!");
       }
     } catch (err) {
       console.error("Rescore failed:", err);
@@ -81,7 +81,7 @@ export default function Home() {
         body: JSON.stringify({ resolutionType: "PAID_IN_FULL", notes: "Settled via Merchant Portal" }),
       });
       if (res.ok) {
-        showToast(`Invoice ${invId} marked as resolved!`);
+        showToast(`INVOICE ${invId} MARKED AS RESOLVED!`);
         fetchData();
       }
     } catch (err) {
@@ -90,25 +90,25 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070D1E] flex flex-col selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-[#F4F4F5] text-[#09090B] flex flex-col selection:bg-[#FFE600] selection:text-[#09090B]">
       <Navbar onRescore={handleRescore} isRescoring={isRescoring} />
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-semibold shadow-2xl animate-in slide-in-from-bottom-5">
+        <div className="fixed bottom-6 right-6 z-50 px-4 py-3 bg-[#FFE600] text-[#09090B] font-mono font-bold text-xs border-2 border-[#09090B] shadow-[4px_4px_0px_0px_#09090B]">
           {toastMessage}
         </div>
       )}
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        {/* Page Intro Banner */}
+        {/* Page Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-heading">
-              Accounts Receivable & Recovery Hub
+            <h1 className="text-3xl font-black text-[#09090B] tracking-tight font-heading uppercase">
+              ACCOUNTS RECEIVABLE RECOVERY HUB
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              AI-driven cash-flow protection and early delayed payment recovery for Indian SME sellers.
+            <p className="text-xs font-mono font-semibold text-zinc-600 mt-1">
+              AI-POWERED CASH FLOW PROTECTION & DELAYED PAYMENT RECOVERY FOR SME SELLERS
             </p>
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function Home() {
         {/* Financial KPI Summary Cards */}
         <MetricCards metrics={metrics} />
 
-        {/* RazorpayX Capital Underwriting Banner */}
+        {/* RazorpayX Capital Banner */}
         <CapitalCard capital={capital} />
 
         {/* AI Priority Collection Queue */}

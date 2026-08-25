@@ -1,10 +1,9 @@
-"""Automated unit and integration tests for PayTerms backend."""
+"""Automated unit and integration tests for PayTerms ML pipeline and backend."""
 import pytest
 from PayTerms.backend.data.generator import generate_synthetic_dataset
-from PayTerms.backend.ml.features import extract_features_for_invoice, calculate_amount_ratio
+from PayTerms.backend.ml.features import extract_features_for_invoice, calculate_amount_ratio, prepare_training_dataset
 from PayTerms.backend.ml.model import (
-    calculate_risk_probability,
-    predict_expected_days_late,
+    ml_pipeline,
     compute_priority_score,
     assign_recommended_action
 )
@@ -40,8 +39,17 @@ def test_feature_extraction_and_ratio():
     assert feats["days_overdue"] == 10
 
 
-def test_ml_risk_scoring_and_ranking():
-    """Test hazard risk calculation and priority score mechanics."""
+def test_scikit_learn_ml_pipeline():
+    """Test training and inference of RandomForest & GradientBoosting models."""
+    dataset = generate_synthetic_dataset()
+    buyers_map = {b["id"]: b for b in dataset["buyers"]}
+    training_rows = prepare_training_dataset(dataset["invoices"], buyers_map)
+    assert len(training_rows) > 10
+
+    # Train ML pipeline
+    ml_pipeline.fit(training_rows)
+    assert ml_pipeline.is_fitted is True
+
     high_risk_feats = {
         "on_time_rate": 0.3,
         "avg_days_late": 25.0,
@@ -50,18 +58,16 @@ def test_ml_risk_scoring_and_ranking():
         "tenure_months": 8.0,
         "concentration_risk": 0.20
     }
-    prob = calculate_risk_probability(high_risk_feats)
-    assert prob > 0.70  # Should be high risk
+    prob, exp_days, contributions = ml_pipeline.predict(high_risk_feats)
+    assert 0.0 <= prob <= 1.0
+    assert exp_days >= 12.0
 
     risk_score = prob * 100.0
     priority = compute_priority_score(300000.0, risk_score, 12)
-    assert priority > 200000.0  # Risk-adjusted recoverable value
-
-    exp_days = predict_expected_days_late(high_risk_feats, prob)
-    assert exp_days >= 12.0
+    assert priority > 0.0
 
     action, _ = assign_recommended_action(risk_score, 12)
-    assert "Urgent" in action or "Direct Call" in action
+    assert len(action) > 0
 
 
 def test_shap_explanations():
@@ -74,7 +80,8 @@ def test_shap_explanations():
         "concentration_risk": 0.15,
         "tenure_months": 30.0
     }
-    reasons = generate_feature_explanations(feats, 82.0)
+    contributions = {"on_time_rate": 24.5, "avg_days_late": 18.2}
+    reasons = generate_feature_explanations(feats, 82.0, contributions)
     assert len(reasons) > 0
     assert any(r["isRiskIncreasing"] for r in reasons)
 

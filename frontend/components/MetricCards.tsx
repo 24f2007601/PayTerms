@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { TrendingDown, AlertTriangle, ShieldCheck, IndianRupee, ArrowUpRight } from "lucide-react";
+import { AlertOctagon, TrendingUp, ShieldAlert, DollarSign, ArrowUpRight } from "lucide-react";
 import { SummaryMetrics } from "@/types";
 
 interface MetricCardsProps {
@@ -13,7 +13,7 @@ export const MetricCards: React.FC<MetricCardsProps> = ({ metrics }) => {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-pulse">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="h-28 rounded-xl bg-slate-900/60 border border-slate-800" />
+          <div key={i} className="h-32 bg-white border-2 border-[#09090B] shadow-[4px_4px_0px_0px_#09090B]" />
         ))}
       </div>
     );
@@ -30,89 +30,89 @@ export const MetricCards: React.FC<MetricCardsProps> = ({ metrics }) => {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {/* Total Receivables */}
-      <div className="glass-card p-5 rounded-2xl border border-slate-800/80">
+      <div className="brutal-card p-5">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-            Total Outstanding AR
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-600">
+            TOTAL OUTSTANDING AR
           </span>
-          <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400">
-            <IndianRupee className="w-4 h-4" />
+          <div className="flaticon-box bg-[#F4F4F5]">
+            <DollarSign className="w-4 h-4 text-[#09090B]" />
           </div>
         </div>
-        <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-2xl font-bold tracking-tight text-white font-heading">
+        <div className="mt-3">
+          <div className="text-2xl font-black tracking-tight text-[#09090B] font-mono">
             {formatINR(metrics.totalReceivables)}
-          </span>
+          </div>
         </div>
-        <p className="mt-1 text-xs text-slate-400">
-          Across <span className="text-slate-200 font-medium">{metrics.openInvoicesCount}</span> open buyer invoices
+        <p className="mt-2 text-xs font-mono text-zinc-500">
+          <strong className="text-[#09090B] font-bold">{metrics.openInvoicesCount} OPEN INVOICES</strong>
         </p>
       </div>
 
       {/* High-Risk AR */}
-      <div className="glass-card p-5 rounded-2xl border border-rose-950/40 bg-rose-950/10">
+      <div className="brutal-card p-5 bg-[#FFE4E6]">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wider text-rose-300">
-            Capital At Severe Risk
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#9F1239]">
+            CAPITAL AT SEVERE RISK
           </span>
-          <div className="p-2 rounded-lg bg-rose-500/10 text-rose-400">
-            <AlertTriangle className="w-4 h-4" />
+          <div className="flaticon-box bg-[#FFF1F2]">
+            <AlertOctagon className="w-4 h-4 text-[#E11D48]" />
           </div>
         </div>
-        <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-2xl font-bold tracking-tight text-rose-400 font-heading">
+        <div className="mt-3">
+          <div className="text-2xl font-black tracking-tight text-[#9F1239] font-mono">
             {formatINR(metrics.highRiskAmount)}
-          </span>
+          </div>
         </div>
-        <p className="mt-1 text-xs text-rose-300/80">
-          <span className="font-semibold text-rose-300">{metrics.highRiskInvoicesCount} invoices</span> require urgent collection
+        <p className="mt-2 text-xs font-mono text-[#BE123C] font-semibold">
+          {metrics.highRiskInvoicesCount} INVOICES NEED IMMEDIATE CHASE
         </p>
       </div>
 
       {/* Projected Recovery Lift */}
-      <div className="glass-card p-5 rounded-2xl border border-emerald-950/40 bg-emerald-950/10">
+      <div className="brutal-card p-5 bg-[#D1FAE5]">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
-            Projected Recovery Lift
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#065F46]">
+            PROJECTED RECOVERY LIFT
           </span>
-          <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
-            <ArrowUpRight className="w-4 h-4" />
+          <div className="flaticon-box bg-[#ECFDF5]">
+            <ArrowUpRight className="w-4 h-4 text-[#059669]" />
           </div>
         </div>
-        <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-2xl font-bold tracking-tight text-emerald-400 font-heading">
+        <div className="mt-3">
+          <div className="text-2xl font-black tracking-tight text-[#065F46] font-mono">
             {formatINR(metrics.projectedRecoverableLift)}
-          </span>
+          </div>
         </div>
-        <p className="mt-1 text-xs text-emerald-300/80">
-          Estimated 30-day cash gain with AI prioritization
+        <p className="mt-2 text-xs font-mono text-[#047857]">
+          +22% RECOVERY GAIN VIA AI PRIORITY
         </p>
       </div>
 
       {/* Health Score */}
-      <div className="glass-card p-5 rounded-2xl border border-slate-800/80">
+      <div className="brutal-card p-5">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-            Receivables Health Index
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-600">
+            RECEIVABLES HEALTH INDEX
           </span>
-          <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-400">
-            <ShieldCheck className="w-4 h-4" />
+          <div className="flaticon-box bg-[#FFE600]">
+            <ShieldAlert className="w-4 h-4 text-[#09090B]" />
           </div>
         </div>
-        <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-2xl font-bold tracking-tight text-white font-heading">
+        <div className="mt-3 flex items-baseline gap-2 font-mono">
+          <span className="text-2xl font-black tracking-tight text-[#09090B]">
             {metrics.receivablesHealthScore}
           </span>
-          <span className="text-xs font-semibold text-slate-400">/ 100</span>
+          <span className="text-xs font-bold text-zinc-500">/ 100</span>
         </div>
-        <div className="mt-2 w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+        <div className="mt-3 w-full bg-zinc-200 border border-[#09090B] h-3">
           <div
-            className={`h-full transition-all duration-500 ${
+            className={`h-full ${
               metrics.receivablesHealthScore >= 70
-                ? "bg-emerald-400"
+                ? "bg-emerald-500"
                 : metrics.receivablesHealthScore >= 50
                 ? "bg-amber-400"
-                : "bg-rose-400"
+                : "bg-rose-500"
             }`}
             style={{ width: `${metrics.receivablesHealthScore}%` }}
           />

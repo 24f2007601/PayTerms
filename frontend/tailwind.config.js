@@ -8,27 +8,35 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        razor: {
-          dark: "#0B132B",
-          navy: "#0C2340",
-          card: "#121E36",
-          border: "#1E2E4E",
-          blue: "#3395FF",
-          accent: "#0070F3",
-          hover: "#1D4ED8",
+        brutal: {
+          bg: "#F4F4F5",
+          surface: "#FFFFFF",
+          dark: "#09090B",
+          border: "#09090B",
+          muted: "#71717A",
+          yellow: "#FFE600",
+          accent: "#18181B",
         },
         risk: {
-          high: "#F43F5E",
-          highBg: "rgba(244, 63, 94, 0.12)",
-          med: "#F59E0B",
-          medBg: "rgba(245, 158, 11, 0.12)",
-          low: "#10B981",
-          lowBg: "rgba(16, 185, 129, 0.12)",
+          high: "#E11D48",
+          highBg: "#FFE4E6",
+          med: "#D97706",
+          medBg: "#FEF3C7",
+          low: "#059669",
+          lowBg: "#D1FAE5",
         }
       },
+      boxShadow: {
+        'brutal': '4px 4px 0px 0px #09090B',
+        'brutal-sm': '2px 2px 0px 0px #09090B',
+        'brutal-lg': '6px 6px 0px 0px #09090B',
+        'brutal-yellow': '4px 4px 0px 0px #FFE600',
+        'brutal-hover': '6px 6px 0px 0px #09090B',
+      },
       fontFamily: {
-        sans: ['var(--font-inter)', 'sans-serif'],
-        display: ['var(--font-outfit)', 'sans-serif'],
+        sans: ['Geist', 'Inter', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Space Mono', 'monospace'],
+        heading: ['Outfit', 'Cabinet Grotesk', 'sans-serif'],
       },
     },
   },

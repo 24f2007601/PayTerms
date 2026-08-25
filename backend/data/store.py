@@ -1,12 +1,11 @@
-"""In-memory data store and ledger manager for PayTerms."""
+"""In-memory data store and ledger manager for PayTerms with ML model training."""
 import os
 import json
 from typing import Dict, List, Any, Optional
 from PayTerms.backend.data.generator import generate_synthetic_dataset
-from PayTerms.backend.ml.features import extract_features_for_invoice
+from PayTerms.backend.ml.features import extract_features_for_invoice, prepare_training_dataset
 from PayTerms.backend.ml.model import (
-    calculate_risk_probability,
-    predict_expected_days_late,
+    ml_pipeline,
     compute_priority_score,
     assign_recommended_action
 )
@@ -17,7 +16,7 @@ from PayTerms.backend.core.constants import (
 
 
 class LedgerStore:
-    """Manages merchant, buyer, and invoice state with scoring."""
+    """Manages merchant, buyer, and invoice state with scikit-learn ML training."""
 
     def __init__(self):
         self._dataset: Dict[str, Any] = {}
@@ -26,7 +25,7 @@ class LedgerStore:
         self.initialize_store()
 
     def initialize_store(self) -> None:
-        """Initialize or reload store with synthetic dataset."""
+        """Initialize or reload store with synthetic dataset and train ML models."""
         data_path = os.path.join(os.path.dirname(__file__), "synthetic_dataset.json")
         if os.path.exists(data_path):
             with open(data_path, "r", encoding="utf-8") as f:
@@ -36,7 +35,16 @@ class LedgerStore:
 
         self._buyers_map = {b["id"]: b for b in self._dataset.get("buyers", [])}
         self._invoices_map = {inv["id"]: inv for inv in self._dataset.get("invoices", [])}
+        
+        # Train ML Pipeline on historical payment dataset
+        self.train_ml_models()
         self.recompute_scores()
+
+    def train_ml_models(self) -> None:
+        """Train scikit-learn models over historical paid transactions."""
+        all_invoices = list(self._invoices_map.values())
+        training_rows = prepare_training_dataset(all_invoices, self._buyers_map)
+        ml_pipeline.fit(training_rows)
 
     def get_merchant(self) -> Dict[str, Any]:
         """Fetch merchant information."""
@@ -58,30 +66,34 @@ class LedgerStore:
         return self._invoices_map.get(inv_id)
 
     def resolve_invoice(self, inv_id: str, notes: Optional[str] = None) -> Optional[Dict[str, Any]]:
-        """Mark invoice as resolved / paid."""
+        """Mark invoice as resolved / paid and retrain ML model."""
         inv = self._invoices_map.get(inv_id)
         if not inv:
             return None
         inv["isResolved"] = True
         inv["status"] = STATUS_PAID
         inv["resolutionNotes"] = notes
+        
+        # Feedback loop: retrain ML model with newly resolved payment
+        self.train_ml_models()
         self.recompute_scores()
         return inv
 
     def recompute_scores(self) -> None:
-        """Recompute risk scores and priority rankings for all open invoices."""
+        """Recompute risk scores and priority rankings using trained ML pipeline."""
         open_invoices = self.get_open_invoices()
         total_open = sum(float(inv["amount"]) for inv in open_invoices)
 
         for inv in open_invoices:
             buyer = self._buyers_map.get(inv["buyerId"], {})
             feats = extract_features_for_invoice(inv, buyer, total_open)
-            prob = calculate_risk_probability(feats)
+            
+            # Predict using trained ML RandomForest & GradientBoosting models
+            prob, exp_days, contributions = ml_pipeline.predict(feats)
             risk_score = round(prob * 100.0, 1)
-            exp_days = predict_expected_days_late(feats, prob)
             priority = compute_priority_score(inv["amount"], risk_score, inv.get("daysOverdue", 0))
             action, action_details = assign_recommended_action(risk_score, inv.get("daysOverdue", 0))
-            reasons = generate_feature_explanations(feats, risk_score)
+            reasons = generate_feature_explanations(feats, risk_score, contributions)
 
             inv["riskScore"] = risk_score
             inv["expectedDaysLate"] = exp_days
@@ -99,7 +111,6 @@ class LedgerStore:
         low_risk_amt = sum(float(inv["amount"]) for inv in open_invoices if inv.get("riskScore", 0) < MEDIUM_RISK_THRESHOLD)
         high_count = sum(1 for inv in open_invoices if inv.get("riskScore", 0) >= HIGH_RISK_THRESHOLD)
 
-        # Baseline DSO calculation
         avg_dso = 42.5
         health_score = max(20.0, min(95.0, 100.0 - (high_risk_amt / max(total_rec, 1.0) * 65.0)))
 

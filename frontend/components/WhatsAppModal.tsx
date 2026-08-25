@@ -48,99 +48,99 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ invoice, onClose }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-[#0D1831] border border-slate-700/80 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
+      <div className="bg-white border-4 border-[#09090B] shadow-[8px_8px_0px_0px_#09090B] w-full max-w-lg overflow-hidden font-mono">
         {/* Header */}
-        <div className="p-6 border-b border-slate-800 flex items-start justify-between bg-emerald-950/20">
+        <div className="p-5 border-b-2 border-[#09090B] bg-[#D1FAE5] flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <span className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-              <MessageSquare className="w-5 h-5" />
-            </span>
+            <div className="flaticon-box bg-white">
+              <MessageSquare className="w-5 h-5 text-[#09090B]" />
+            </div>
             <div>
-              <h3 className="text-lg font-bold text-white font-heading">
-                Send WhatsApp Nudge
+              <h3 className="text-xl font-black text-[#09090B] font-heading uppercase tracking-tight">
+                SEND WHATSAPP NUDGE
               </h3>
-              <p className="text-xs text-slate-400">
-                To <span className="text-slate-200 font-medium">{invoice.buyerName}</span>
+              <p className="text-xs font-bold text-zinc-700">
+                TO: {invoice.buyerName.toUpperCase()}
               </p>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="flaticon-box bg-white hover:bg-zinc-200 transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5 text-[#09090B]" />
           </button>
         </div>
 
         {/* Tone Selector */}
         <div className="p-6 space-y-4">
           <div>
-            <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2">
-              Select Message Tone
+            <label className="text-xs font-black uppercase text-[#09090B] block mb-2">
+              SELECT MESSAGE TONE:
             </label>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-2 text-xs font-bold">
               <button
                 onClick={() => setTone("friendly")}
-                className={`py-2 px-3 rounded-xl text-xs font-medium border transition-all ${
+                className={`py-2 px-2 border-2 border-[#09090B] transition-all uppercase ${
                   tone === "friendly"
-                    ? "bg-blue-600/20 border-blue-500 text-blue-300"
-                    : "bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200"
+                    ? "bg-[#09090B] text-white"
+                    : "bg-white text-[#09090B] hover:bg-zinc-100"
                 }`}
               >
-                Friendly Reminder
+                FRIENDLY
               </button>
               <button
                 onClick={() => setTone("firm")}
-                className={`py-2 px-3 rounded-xl text-xs font-medium border transition-all ${
+                className={`py-2 px-2 border-2 border-[#09090B] transition-all uppercase ${
                   tone === "firm"
-                    ? "bg-rose-600/20 border-rose-500 text-rose-300"
-                    : "bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200"
+                    ? "bg-[#E11D48] text-white"
+                    : "bg-white text-[#09090B] hover:bg-zinc-100"
                 }`}
               >
-                Firm Due Notice
+                FIRM DUE
               </button>
               <button
                 onClick={() => setTone("discount")}
-                className={`py-2 px-3 rounded-xl text-xs font-medium border transition-all ${
+                className={`py-2 px-2 border-2 border-[#09090B] transition-all uppercase ${
                   tone === "discount"
-                    ? "bg-emerald-600/20 border-emerald-500 text-emerald-300"
-                    : "bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200"
+                    ? "bg-[#FFE600] text-[#09090B]"
+                    : "bg-white text-[#09090B] hover:bg-zinc-100"
                 }`}
               >
-                2% Quick Discount
+                2% DISCOUNT
               </button>
             </div>
           </div>
 
           {/* Preview Box */}
           <div>
-            <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2">
-              Message Preview
+            <label className="text-xs font-black uppercase text-[#09090B] block mb-2">
+              MESSAGE PREVIEW:
             </label>
-            <div className="p-4 rounded-2xl bg-[#091124] border border-slate-800 text-xs text-slate-200 whitespace-pre-wrap font-sans leading-relaxed">
+            <div className="p-4 bg-[#F4F4F5] border-2 border-[#09090B] text-xs text-[#09090B] whitespace-pre-wrap font-sans font-medium leading-relaxed">
               {messageText}
             </div>
           </div>
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 border-t border-slate-800 bg-slate-900/40 flex items-center justify-between gap-3">
+        <div className="p-4 border-t-2 border-[#09090B] bg-[#F4F4F5] flex items-center justify-between gap-3">
           <button
             onClick={handleCopy}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors"
+            className="brutal-btn px-4 py-2 text-xs flex items-center gap-2 uppercase"
           >
-            {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-            <span>{copied ? "Copied!" : "Copy Text"}</span>
+            {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+            <span>{copied ? "COPIED!" : "COPY TEXT"}</span>
           </button>
 
           <button
             onClick={handleOpenWhatsApp}
-            className="flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow-lg shadow-emerald-600/20"
+            className="brutal-btn-yellow px-5 py-2 text-xs flex items-center gap-2 uppercase font-black"
           >
             <ExternalLink className="w-4 h-4" />
-            <span>Open WhatsApp</span>
+            <span>OPEN WHATSAPP</span>
           </button>
         </div>
       </div>
