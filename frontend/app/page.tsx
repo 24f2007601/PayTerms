@@ -9,6 +9,8 @@ import { WhatsAppModal } from "@/components/WhatsAppModal";
 import { CapitalCard } from "@/components/CapitalCard";
 import { SummaryMetrics, InvoiceItem, CapitalHealth } from "@/types";
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "";
+
 export default function Home() {
   const [metrics, setMetrics] = useState<SummaryMetrics | null>(null);
   const [invoices, setInvoices] = useState<InvoiceItem[]>([]);
@@ -28,7 +30,7 @@ export default function Home() {
   const fetchData = async () => {
     try {
       // 1. Summary Metrics
-      const resSummary = await fetch("http://127.0.0.1:8000/api/v1/summary");
+      const resSummary = await fetch(`${API_BASE_URL}/api/v1/summary`);
       if (resSummary.ok) {
         const dataSummary = await resSummary.json();
         setMetrics(dataSummary);
@@ -36,7 +38,7 @@ export default function Home() {
 
       // 2. Invoices Queue
       const resInvoices = await fetch(
-        `http://127.0.0.1:8000/api/v1/invoices?risk_level=${riskFilter}&search=${encodeURIComponent(searchQuery)}`
+        `${API_BASE_URL}/api/v1/invoices?risk_level=${riskFilter}&search=${encodeURIComponent(searchQuery)}`
       );
       if (resInvoices.ok) {
         const dataInvoices = await resInvoices.json();
@@ -44,7 +46,7 @@ export default function Home() {
       }
 
       // 3. Capital Health
-      const resCapital = await fetch("http://127.0.0.1:8000/api/v1/capital/health");
+      const resCapital = await fetch(`${API_BASE_URL}/api/v1/capital/health`);
       if (resCapital.ok) {
         const dataCapital = await resCapital.json();
         setCapital(dataCapital);
@@ -61,7 +63,7 @@ export default function Home() {
   const handleRescore = async () => {
     setIsRescoring(true);
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/v1/rescore", { method: "POST" });
+      const res = await fetch(`${API_BASE_URL}/api/v1/rescore`, { method: "POST" });
       if (res.ok) {
         await fetchData();
         showToast("ML SCORING ENGINE RECALCULATED ALL INVOICES!");
@@ -75,7 +77,7 @@ export default function Home() {
 
   const handleResolveInvoice = async (invId: string) => {
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/v1/invoices/${invId}/resolve`, {
+      const res = await fetch(`${API_BASE_URL}/api/v1/invoices/${invId}/resolve`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ resolutionType: "PAID_IN_FULL", notes: "Settled via Merchant Portal" }),

@@ -31,10 +31,10 @@ app = FastAPI(
     openapi_url=f"{API_V1_STR}/openapi.json"
 )
 
-# CORS Middleware configuration
+# CORS Middleware configuration - allows Vercel frontend and localhost
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.corsOrigins,
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
