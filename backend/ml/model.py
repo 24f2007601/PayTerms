@@ -9,14 +9,9 @@ try:
         HIGH_RISK_THRESHOLD, MEDIUM_RISK_THRESHOLD, CRITICAL_DAYS_LATE_THRESHOLD
     )
 except ImportError:
-    try:
-        from core.constants import (
-            HIGH_RISK_THRESHOLD, MEDIUM_RISK_THRESHOLD, CRITICAL_DAYS_LATE_THRESHOLD
-        )
-    except ImportError:
-        from PayTerms.backend.core.constants import (
-            HIGH_RISK_THRESHOLD, MEDIUM_RISK_THRESHOLD, CRITICAL_DAYS_LATE_THRESHOLD
-        )
+    from core.constants import (
+        HIGH_RISK_THRESHOLD, MEDIUM_RISK_THRESHOLD, CRITICAL_DAYS_LATE_THRESHOLD
+    )
 
 FEATURE_KEYS = [
     "on_time_rate",

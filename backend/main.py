@@ -2,12 +2,11 @@
 import sys
 import os
 
-# Dynamically resolve import search paths for local development and cloud hosting (Render/Railway/Vercel)
+# Dynamically add backend and parent directory to sys.path so all imports work cleanly
 current_dir = os.path.dirname(os.path.abspath(__file__))
 parent_dir = os.path.dirname(current_dir)
-grandparent_dir = os.path.dirname(parent_dir)
 
-for path in [current_dir, parent_dir, grandparent_dir]:
+for path in [current_dir, parent_dir]:
     if path and path not in sys.path:
         sys.path.insert(0, path)
 
@@ -20,14 +19,9 @@ try:
     from backend.core.constants import API_V1_STR, PROJECT_NAME
     from backend.api.routes import router as api_router
 except ImportError:
-    try:
-        from core.config import settings
-        from core.constants import API_V1_STR, PROJECT_NAME
-        from api.routes import router as api_router
-    except ImportError:
-        from PayTerms.backend.core.config import settings
-        from PayTerms.backend.core.constants import API_V1_STR, PROJECT_NAME
-        from PayTerms.backend.api.routes import router as api_router
+    from core.config import settings
+    from core.constants import API_V1_STR, PROJECT_NAME
+    from api.routes import router as api_router
 
 app = FastAPI(
     title=PROJECT_NAME,

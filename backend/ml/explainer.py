@@ -1,5 +1,5 @@
 """Explainable AI (SHAP-style) feature attribution generator."""
-from typing import Dict, List, Any
+from typing import Dict, List, Any, Optional
 
 
 def generate_feature_explanations(

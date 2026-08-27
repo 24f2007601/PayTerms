@@ -12,26 +12,15 @@ try:
     from backend.ml.explainer import generate_feature_explanations
     from backend.data.store import store
 except ImportError:
-    try:
-        from data.generator import generate_synthetic_dataset
-        from ml.features import extract_features_for_invoice, calculate_amount_ratio, prepare_training_dataset
-        from ml.model import (
-            ml_pipeline,
-            compute_priority_score,
-            assign_recommended_action
-        )
-        from ml.explainer import generate_feature_explanations
-        from data.store import store
-    except ImportError:
-        from PayTerms.backend.data.generator import generate_synthetic_dataset
-        from PayTerms.backend.ml.features import extract_features_for_invoice, calculate_amount_ratio, prepare_training_dataset
-        from PayTerms.backend.ml.model import (
-            ml_pipeline,
-            compute_priority_score,
-            assign_recommended_action
-        )
-        from PayTerms.backend.ml.explainer import generate_feature_explanations
-        from PayTerms.backend.data.store import store
+    from data.generator import generate_synthetic_dataset
+    from ml.features import extract_features_for_invoice, calculate_amount_ratio, prepare_training_dataset
+    from ml.model import (
+        ml_pipeline,
+        compute_priority_score,
+        assign_recommended_action
+    )
+    from ml.explainer import generate_feature_explanations
+    from data.store import store
 
 
 def test_synthetic_data_generation():

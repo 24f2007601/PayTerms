@@ -1,7 +1,10 @@
 """Application configuration settings."""
 from typing import List
 from pydantic import BaseModel
-from PayTerms.backend.core.constants import API_V1_STR, PROJECT_NAME
+try:
+    from backend.core.constants import API_V1_STR, PROJECT_NAME
+except ImportError:
+    from core.constants import API_V1_STR, PROJECT_NAME
 
 
 class Settings(BaseModel):
