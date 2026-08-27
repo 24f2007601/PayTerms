@@ -2,18 +2,32 @@
 import sys
 import os
 
-# Add workspace directory to python path for clean absolute imports
+# Dynamically resolve import search paths for local development and cloud hosting (Render/Railway/Vercel)
 current_dir = os.path.dirname(os.path.abspath(__file__))
-workspace_dir = os.path.abspath(os.path.join(current_dir, "..", ".."))
-if workspace_dir not in sys.path:
-    sys.path.insert(0, workspace_dir)
+parent_dir = os.path.dirname(current_dir)
+grandparent_dir = os.path.dirname(parent_dir)
+
+for path in [current_dir, parent_dir, grandparent_dir]:
+    if path and path not in sys.path:
+        sys.path.insert(0, path)
 
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from PayTerms.backend.core.config import settings
-from PayTerms.backend.core.constants import API_V1_STR, PROJECT_NAME
-from PayTerms.backend.api.routes import router as api_router
+
+try:
+    from backend.core.config import settings
+    from backend.core.constants import API_V1_STR, PROJECT_NAME
+    from backend.api.routes import router as api_router
+except ImportError:
+    try:
+        from core.config import settings
+        from core.constants import API_V1_STR, PROJECT_NAME
+        from api.routes import router as api_router
+    except ImportError:
+        from PayTerms.backend.core.config import settings
+        from PayTerms.backend.core.constants import API_V1_STR, PROJECT_NAME
+        from PayTerms.backend.api.routes import router as api_router
 
 app = FastAPI(
     title=PROJECT_NAME,
@@ -64,4 +78,4 @@ def root():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("PayTerms.backend.main:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)

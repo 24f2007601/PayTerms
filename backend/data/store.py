@@ -2,17 +2,44 @@
 import os
 import json
 from typing import Dict, List, Any, Optional
-from PayTerms.backend.data.generator import generate_synthetic_dataset
-from PayTerms.backend.ml.features import extract_features_for_invoice, prepare_training_dataset
-from PayTerms.backend.ml.model import (
-    ml_pipeline,
-    compute_priority_score,
-    assign_recommended_action
-)
-from PayTerms.backend.ml.explainer import generate_feature_explanations
-from PayTerms.backend.core.constants import (
-    HIGH_RISK_THRESHOLD, MEDIUM_RISK_THRESHOLD, STATUS_PAID
-)
+
+try:
+    from backend.data.generator import generate_synthetic_dataset
+    from backend.ml.features import extract_features_for_invoice, prepare_training_dataset
+    from backend.ml.model import (
+        ml_pipeline,
+        compute_priority_score,
+        assign_recommended_action
+    )
+    from backend.ml.explainer import generate_feature_explanations
+    from backend.core.constants import (
+        HIGH_RISK_THRESHOLD, MEDIUM_RISK_THRESHOLD, STATUS_PAID
+    )
+except ImportError:
+    try:
+        from data.generator import generate_synthetic_dataset
+        from ml.features import extract_features_for_invoice, prepare_training_dataset
+        from ml.model import (
+            ml_pipeline,
+            compute_priority_score,
+            assign_recommended_action
+        )
+        from ml.explainer import generate_feature_explanations
+        from core.constants import (
+            HIGH_RISK_THRESHOLD, MEDIUM_RISK_THRESHOLD, STATUS_PAID
+        )
+    except ImportError:
+        from PayTerms.backend.data.generator import generate_synthetic_dataset
+        from PayTerms.backend.ml.features import extract_features_for_invoice, prepare_training_dataset
+        from PayTerms.backend.ml.model import (
+            ml_pipeline,
+            compute_priority_score,
+            assign_recommended_action
+        )
+        from PayTerms.backend.ml.explainer import generate_feature_explanations
+        from PayTerms.backend.core.constants import (
+            HIGH_RISK_THRESHOLD, MEDIUM_RISK_THRESHOLD, STATUS_PAID
+        )
 
 
 class LedgerStore:

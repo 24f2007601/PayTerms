@@ -3,11 +3,26 @@ import json
 import random
 from datetime import datetime, timedelta
 from typing import List, Dict, Any
-from PayTerms.backend.core.constants import (
-    STATUS_OPEN, STATUS_PAID, STATUS_OVERDUE,
-    TIER_HIGH_RELIABILITY, TIER_MEDIUM_RELIABILITY, TIER_LOW_RELIABILITY,
-    TERM_30_DAYS, TERM_60_DAYS, TERM_90_DAYS
-)
+
+try:
+    from backend.core.constants import (
+        STATUS_OPEN, STATUS_PAID, STATUS_OVERDUE,
+        TIER_HIGH_RELIABILITY, TIER_MEDIUM_RELIABILITY, TIER_LOW_RELIABILITY,
+        TERM_30_DAYS, TERM_60_DAYS, TERM_90_DAYS
+    )
+except ImportError:
+    try:
+        from core.constants import (
+            STATUS_OPEN, STATUS_PAID, STATUS_OVERDUE,
+            TIER_HIGH_RELIABILITY, TIER_MEDIUM_RELIABILITY, TIER_LOW_RELIABILITY,
+            TERM_30_DAYS, TERM_60_DAYS, TERM_90_DAYS
+        )
+    except ImportError:
+        from PayTerms.backend.core.constants import (
+            STATUS_OPEN, STATUS_PAID, STATUS_OVERDUE,
+            TIER_HIGH_RELIABILITY, TIER_MEDIUM_RELIABILITY, TIER_LOW_RELIABILITY,
+            TERM_30_DAYS, TERM_60_DAYS, TERM_90_DAYS
+        )
 
 BUYER_NAMES = [
     "Vardhman Textiles & Garments", "Surat Fashion Hub", "Ludhiana Knitwear Dist.",

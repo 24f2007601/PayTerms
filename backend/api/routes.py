@@ -1,16 +1,41 @@
 """API routes for PayTerms backend service."""
 from typing import List, Optional
 from fastapi import APIRouter, HTTPException, Query, status
-from PayTerms.backend.data.store import store
-from PayTerms.backend.api.schemas import (
-    SummaryMetrics, InvoiceItem, BuyerProfile,
-    CapitalHealthResponse, ResolveInvoiceRequest,
-    StandardApiResponse, ErrorResponse
-)
-from PayTerms.backend.core.constants import (
-    HIGH_RISK_THRESHOLD, MEDIUM_RISK_THRESHOLD,
-    CAPITAL_MIN_HEALTH_SCORE, CAPITAL_MAX_CREDIT_MULTIPLIER
-)
+
+try:
+    from backend.data.store import store
+    from backend.api.schemas import (
+        SummaryMetrics, InvoiceItem, BuyerProfile,
+        CapitalHealthResponse, ResolveInvoiceRequest,
+        StandardApiResponse, ErrorResponse
+    )
+    from backend.core.constants import (
+        HIGH_RISK_THRESHOLD, MEDIUM_RISK_THRESHOLD,
+        CAPITAL_MIN_HEALTH_SCORE, CAPITAL_MAX_CREDIT_MULTIPLIER
+    )
+except ImportError:
+    try:
+        from data.store import store
+        from api.schemas import (
+            SummaryMetrics, InvoiceItem, BuyerProfile,
+            CapitalHealthResponse, ResolveInvoiceRequest,
+            StandardApiResponse, ErrorResponse
+        )
+        from core.constants import (
+            HIGH_RISK_THRESHOLD, MEDIUM_RISK_THRESHOLD,
+            CAPITAL_MIN_HEALTH_SCORE, CAPITAL_MAX_CREDIT_MULTIPLIER
+        )
+    except ImportError:
+        from PayTerms.backend.data.store import store
+        from PayTerms.backend.api.schemas import (
+            SummaryMetrics, InvoiceItem, BuyerProfile,
+            CapitalHealthResponse, ResolveInvoiceRequest,
+            StandardApiResponse, ErrorResponse
+        )
+        from PayTerms.backend.core.constants import (
+            HIGH_RISK_THRESHOLD, MEDIUM_RISK_THRESHOLD,
+            CAPITAL_MIN_HEALTH_SCORE, CAPITAL_MAX_CREDIT_MULTIPLIER
+        )
 
 router = APIRouter()
 

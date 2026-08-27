@@ -3,9 +3,20 @@ import numpy as np
 from typing import Dict, Any, Tuple, List, Optional
 from sklearn.ensemble import RandomForestClassifier, GradientBoostingRegressor
 from sklearn.preprocessing import StandardScaler
-from PayTerms.backend.core.constants import (
-    HIGH_RISK_THRESHOLD, MEDIUM_RISK_THRESHOLD, CRITICAL_DAYS_LATE_THRESHOLD
-)
+
+try:
+    from backend.core.constants import (
+        HIGH_RISK_THRESHOLD, MEDIUM_RISK_THRESHOLD, CRITICAL_DAYS_LATE_THRESHOLD
+    )
+except ImportError:
+    try:
+        from core.constants import (
+            HIGH_RISK_THRESHOLD, MEDIUM_RISK_THRESHOLD, CRITICAL_DAYS_LATE_THRESHOLD
+        )
+    except ImportError:
+        from PayTerms.backend.core.constants import (
+            HIGH_RISK_THRESHOLD, MEDIUM_RISK_THRESHOLD, CRITICAL_DAYS_LATE_THRESHOLD
+        )
 
 FEATURE_KEYS = [
     "on_time_rate",
