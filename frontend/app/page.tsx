@@ -8,6 +8,7 @@ import { ShapDrawer } from "@/components/ShapDrawer";
 import { WhatsAppModal } from "@/components/WhatsAppModal";
 import { CapitalCard } from "@/components/CapitalCard";
 import { SummaryMetrics, InvoiceItem, CapitalHealth } from "@/types";
+import { CheckCircle2, AlertTriangle } from "lucide-react";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "";
 
@@ -20,11 +21,11 @@ export default function Home() {
   const [isRescoring, setIsRescoring] = useState(false);
   const [selectedShapInvoice, setSelectedShapInvoice] = useState<InvoiceItem | null>(null);
   const [selectedWhatsAppInvoice, setSelectedWhatsAppInvoice] = useState<InvoiceItem | null>(null);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [toastMessage, setToastMessage] = useState<{ text: string; isError?: boolean } | null>(null);
 
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 3000);
+  const showToast = (text: string, isError = false) => {
+    setToastMessage({ text, isError });
+    setTimeout(() => setToastMessage(null), 4000);
   };
 
   const fetchData = async () => {
@@ -66,28 +67,50 @@ export default function Home() {
       const res = await fetch(`${API_BASE_URL}/api/v1/rescore`, { method: "POST" });
       if (res.ok) {
         await fetchData();
-        showToast("ML SCORING ENGINE RECALCULATED ALL INVOICES!");
+        showToast("⚡ ML SCORING ENGINE RECALCULATED ALL INVOICES!");
+      } else {
+        showToast("Failed to rescore invoices. Please try again.", true);
       }
     } catch (err) {
       console.error("Rescore failed:", err);
+      showToast("Network error: Could not reach backend server.", true);
     } finally {
       setIsRescoring(false);
     }
   };
 
   const handleResolveInvoice = async (invId: string) => {
+    // 1. Optimistically update local UI state immediately
+    const targetInv = invoices.find((i) => i.id === invId);
+    setInvoices((prev) => prev.filter((i) => i.id !== invId));
+    
+    // Show instant success feedback
+    showToast(`✅ INVOICE ${targetInv?.invoiceNumber || invId} MARKED AS PAID & SETTLED!`);
+
     try {
       const res = await fetch(`${API_BASE_URL}/api/v1/invoices/${invId}/resolve`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ resolutionType: "PAID_IN_FULL", notes: "Settled via Merchant Portal" }),
       });
+
       if (res.ok) {
-        showToast(`INVOICE ${invId} MARKED AS RESOLVED!`);
+        // Refetch fresh summary metrics and retrained model scores
         fetchData();
+      } else {
+        // If API fails, rollback state
+        if (targetInv) {
+          setInvoices((prev) => [targetInv, ...prev]);
+        }
+        showToast(`⚠️ Could not settle invoice ${invId} on server.`, true);
       }
     } catch (err) {
       console.error("Resolve failed:", err);
+      // Rollback on network error
+      if (targetInv) {
+        setInvoices((prev) => [targetInv, ...prev]);
+      }
+      showToast("⚠️ Network error while marking invoice paid.", true);
     }
   };
 
@@ -95,10 +118,21 @@ export default function Home() {
     <div className="min-h-screen bg-[#F4F4F5] text-[#09090B] flex flex-col selection:bg-[#FFE600] selection:text-[#09090B]">
       <Navbar onRescore={handleRescore} isRescoring={isRescoring} />
 
-      {/* Toast Notification */}
+      {/* Floating Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 px-4 py-3 bg-[#FFE600] text-[#09090B] font-mono font-bold text-xs border-2 border-[#09090B] shadow-[4px_4px_0px_0px_#09090B]">
-          {toastMessage}
+        <div
+          className={`fixed bottom-6 right-6 z-50 px-5 py-3.5 font-mono font-bold text-xs border-2 border-[#09090B] shadow-[6px_6px_0px_0px_#09090B] flex items-center gap-2.5 animate-in slide-in-from-bottom-2 duration-150 ${
+            toastMessage.isError
+              ? "bg-[#FFE4E6] text-[#9F1239]"
+              : "bg-[#FFE600] text-[#09090B]"
+          }`}
+        >
+          {toastMessage.isError ? (
+            <AlertTriangle className="w-4 h-4 text-[#9F1239] shrink-0" />
+          ) : (
+            <CheckCircle2 className="w-4 h-4 text-[#09090B] shrink-0" />
+          )}
+          <span>{toastMessage.text}</span>
         </div>
       )}
 

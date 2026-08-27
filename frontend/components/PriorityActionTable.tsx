@@ -1,12 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { 
   HelpCircle, 
   MessageSquare, 
   CheckSquare, 
   Search,
-  ArrowUpRight
+  Check,
+  Loader2
 } from "lucide-react";
 import { InvoiceItem } from "@/types";
 
@@ -18,7 +19,7 @@ interface PriorityActionTableProps {
   onSearchChange: (query: string) => void;
   onOpenShap: (inv: InvoiceItem) => void;
   onOpenWhatsApp: (inv: InvoiceItem) => void;
-  onResolveInvoice: (invId: string) => void;
+  onResolveInvoice: (invId: string) => Promise<void> | void;
 }
 
 export const PriorityActionTable: React.FC<PriorityActionTableProps> = ({
@@ -31,12 +32,23 @@ export const PriorityActionTable: React.FC<PriorityActionTableProps> = ({
   onOpenWhatsApp,
   onResolveInvoice,
 }) => {
+  const [resolvingId, setResolvingId] = useState<string | null>(null);
+
   const formatINR = (val: number) => {
     return new Intl.NumberFormat("en-IN", {
       style: "currency",
       currency: "INR",
       maximumFractionDigits: 0,
     }).format(val);
+  };
+
+  const handleResolveClick = async (invId: string) => {
+    setResolvingId(invId);
+    try {
+      await onResolveInvoice(invId);
+    } finally {
+      setResolvingId(null);
+    }
   };
 
   const getRiskBadge = (score: number) => {
@@ -202,16 +214,25 @@ export const PriorityActionTable: React.FC<PriorityActionTableProps> = ({
                       <button
                         onClick={() => onOpenWhatsApp(inv)}
                         title="SEND WHATSAPP NUDGE"
-                        className="flaticon-box bg-[#D1FAE5] hover:bg-[#34D399] transition-colors"
+                        className="flaticon-box bg-[#D1FAE5] hover:bg-[#34D399] transition-colors cursor-pointer"
                       >
                         <MessageSquare className="w-4 h-4 text-[#09090B]" />
                       </button>
                       <button
-                        onClick={() => onResolveInvoice(inv.id)}
-                        title="MARK AS PAID"
-                        className="flaticon-box bg-[#FFE600] hover:bg-[#FFF066] transition-colors"
+                        onClick={() => handleResolveClick(inv.id)}
+                        disabled={resolvingId === inv.id}
+                        title="MARK AS PAID / SETTLED"
+                        className={`flaticon-box transition-all cursor-pointer ${
+                          resolvingId === inv.id
+                            ? "bg-zinc-200 cursor-wait"
+                            : "bg-[#FFE600] hover:bg-[#FFF066] active:scale-95"
+                        }`}
                       >
-                        <CheckSquare className="w-4 h-4 text-[#09090B]" />
+                        {resolvingId === inv.id ? (
+                          <Loader2 className="w-4 h-4 text-[#09090B] animate-spin" />
+                        ) : (
+                          <CheckSquare className="w-4 h-4 text-[#09090B]" />
+                        )}
                       </button>
                     </div>
                   </td>
